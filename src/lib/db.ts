@@ -214,7 +214,7 @@ async function initPgSchema(pool: Pool) {
        VALUES ($1, $2, $3, $4, $5), ($6, $7, $8, $9, $10)`,
       [
         crypto.randomUUID(),
-        hashCode('inesantonio2027'),
+        hashCode('inesantonio2027#'),
         'STANDARD',
         'Acesso Geral Convidados',
         now,
