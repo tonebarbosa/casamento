@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+
+  /* Editorial Botanical & Linen Palette (aligned with IA monogram) */
+  --bg-primary: #FAF8F5;
+  --bg-secondary: #F2EEE7;
+  --bg-card: rgba(250, 248, 245, 0.88);
+  --bg-glass: rgba(250, 248, 245, 0.72);
+
+  --text-main: #1D211C;
+  --text-muted: #5F635B;
+  --text-light: #8C9086;
+
+  --forest-900: #153B1D;
+  --forest-800: #1E4D28;
+  --sage-500: #7E9062;
+  --sage-200: #E4E9DC;
+
+  --brass-600: #7D6229;
+  --brass-500: #9E7E38;
+  --brass-400: #C2A45D;
+  --brass-300: #D8C496;
+
+  --hairline: rgba(29, 33, 28, 0.11);
+  --hairline-strong: rgba(29, 33, 28, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Tactile cotton-paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Typography helpers */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Understated editorial containers (hairline-first, minimal shadow) */
+.glass-card,
+.editorial-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+}
+
+.glass-card-hover {
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: var(--hairline-strong);
+}
+
+/* Matte editorial primary button */
+.btn-gold,
+.btn-editorial {
+  background-color: var(--forest-900);
+  color: #FAF8F5;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.9rem 1.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--forest-900);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.btn-gold:hover,
+.btn-editorial:hover {
+  background-color: var(--forest-800);
+  border-color: var(--forest-800);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active,
+.btn-editorial:active {
+  transform: translateY(0);
+}
+
+/* Hairline outline button */
+.btn-outline-gold,
+.btn-outline-editorial {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--hairline-strong);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.btn-outline-gold:hover,
+.btn-outline-editorial:hover {
+  background: var(--forest-900);
+  border-color: var(--forest-900);
+  color: #FAF8F5;
+  transform: translateY(-1px);
+}
+
+/* Subtle animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
