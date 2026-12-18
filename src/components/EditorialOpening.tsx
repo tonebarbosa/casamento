@@ -63,7 +63,7 @@ export const DEFAULT_OPENING_CONFIG: EditorialOpeningConfig = {
   invitationEyebrow: 'Convite de Casamento',
   invitationTitle: 'Estão Convidados!',
   invitationBody:
-    'É com imensa alegria que vos convidamos para celebrar connosco o dia em que diremos "sim" ao nosso sempre. A vossa presença é o maior presente que podemos receber para tornar esta celebração verdadeiramente inesquecível.',
+    'É com enorme alegria que vos convidamos para celebrarem connosco o dia em que dizemos «sim» e em que nasce a nossa nova família. Ter-vos por perto é o melhor presente que podemos pedir para tornar este dia verdadeiramente inesquecível.',
   invitationHighlight: 'Sábado, 22 de maio de 2027 • Cerimónia às 13:00 • Copo de Água às 15:30',
   couplePhotoSrc: '/images/back-2.jpg',
   couplePhotoAlt: 'Inês & António',

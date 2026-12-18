@@ -28,15 +28,15 @@ const usefulInfo = [
   },
   {
     number: '02',
-    title: 'Código de Vestuário',
+    title: 'Dress Code',
     description:
-      'Passeio Completo / Fato Escuro e Vestido Cerimonial. Para as senhoras, sugerimos calçado adequado a relvado durante o cocktail nos jardins da quinta.',
+      'Fato Escuro e Vestido Cerimonial. Elegante, sem sapatilhas, por favor. Apostem em fatos escuros ou vestidos cerimoniais e num calçado confortável que não se prenda no relvado dos jardins.',
   },
   {
     number: '03',
     title: 'Transporte & Regresso',
     description:
-      'Serviços como Uber e Bolt operam normalmente na zona. Caso pretenda deixar a sua viatura na quinta para o dia seguinte, as portas reabrem na manhã seguinte.',
+      'Serviços como Uber e Bolt operam normalmente na zona. Caso pretendam deixar a vossa viatura na quinta para o dia seguinte, as portas reabrem na manhã seguinte.',
   },
 ];
 
