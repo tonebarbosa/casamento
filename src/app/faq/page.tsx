@@ -30,7 +30,7 @@ const usefulInfo = [
     number: '02',
     title: 'Dress Code',
     description:
-      'Fato Escuro e Vestido Cerimonial. Elegante, sem sapatilhas, por favor. Apostem em fatos escuros ou vestidos cerimoniais e num calçado confortável que não se prenda no relvado dos jardins.',
+      'Elegante, sem sapatilhas, por favor. Apostem em fatos escuros ou vestidos e num calçado confortável que não se prenda no relvado dos jardins.',
   },
   {
     number: '03',
