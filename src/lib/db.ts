@@ -135,10 +135,10 @@ function initSqliteSchema(db: InstanceType<typeof Database>) {
     `);
 
     const now = new Date().toISOString();
-    // 1. inesantonio2027 -> STANDARD
+    // 1. ineseantonio2027# -> STANDARD
     seedCred.run(
       crypto.randomUUID(),
-      hashCode('inesantonio2027#'),
+      hashCode('ineseantonio2027#'),
       'STANDARD',
       'Acesso Geral Convidados',
       now
@@ -214,7 +214,7 @@ async function initPgSchema(pool: Pool) {
        VALUES ($1, $2, $3, $4, $5), ($6, $7, $8, $9, $10)`,
       [
         crypto.randomUUID(),
-        hashCode('inesantonio2027#'),
+        hashCode('ineseantonio2027#'),
         'STANDARD',
         'Acesso Geral Convidados',
         now,
