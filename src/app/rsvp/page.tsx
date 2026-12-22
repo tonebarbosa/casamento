@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
-import { User, Send } from 'lucide-react';
+import { User, Send, AlertCircle, X } from 'lucide-react';
 import { PageHeader, AnimatedCheckSeal, EditorialReveal } from '@/components/MotionPrimitives';
 
 interface GuestFormItem {
@@ -20,6 +21,7 @@ export default function RsvpPage() {
   const [notes, setNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
   const handleGuestCountChange = (count: number) => {
@@ -56,7 +58,7 @@ export default function RsvpPage() {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
 
@@ -67,6 +69,11 @@ export default function RsvpPage() {
       }
     }
 
+    setShowConfirmModal(true);
+  };
+
+  const confirmAndSubmit = async () => {
+    setShowConfirmModal(false);
     setSubmitting(true);
 
     try {
@@ -326,6 +333,87 @@ export default function RsvpPage() {
           </form>
         </EditorialReveal>
       )}
+
+      {/* Confirmation Alert Modal */}
+      <AnimatePresence>
+        {showConfirmModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-[#1D211C]/50 backdrop-blur-xs flex items-center justify-center p-4"
+            onClick={() => setShowConfirmModal(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md bg-[#FAF8F5] rounded-xl p-6 sm:p-8 shadow-2xl border border-[#1D211C]/15"
+            >
+              <button
+                type="button"
+                onClick={() => setShowConfirmModal(false)}
+                className="absolute top-5 right-5 text-[#5F635B] hover:text-[#1D211C] p-1"
+                aria-label="Fechar"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-full bg-[#E4E9DC]/70 border border-[#153B1D]/20 flex items-center justify-center text-[#153B1D] shrink-0">
+                  <AlertCircle className="w-5 h-5" />
+                </div>
+                <h3 className="font-serif text-2xl text-[#1D211C]">
+                  Antes de Confirmar
+                </h3>
+              </div>
+
+              <div className="space-y-3 text-sm text-[#5F635B] font-light leading-relaxed mb-7">
+                <p>
+                  Antes de submeter, por favor confirma que leste as{' '}
+                  <Link
+                    href="/faq"
+                    className="text-[#153B1D] font-medium underline underline-offset-4 hover:opacity-75"
+                  >
+                    Perguntas Frequentes (FAQ)
+                  </Link>{' '}
+                  relativamente aos convites nominais.
+                </p>
+                <p>
+                  Os nomes preenchidos correspondem exatamente aos nomes que constam no convite?
+                </p>
+
+                <div className="p-3.5 rounded-lg bg-[#F2EEE7]/80 border border-[#1D211C]/10 text-xs text-[#1D211C] space-y-1">
+                  {guests.map((g, idx) => (
+                    <div key={idx} className="font-medium">
+                      • {g.name.trim()}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col-reverse sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmModal(false)}
+                  className="btn-outline-editorial flex-1"
+                >
+                  Rever
+                </button>
+                <button
+                  type="button"
+                  onClick={confirmAndSubmit}
+                  className="btn-editorial flex-1"
+                >
+                  Confirmar e Submeter
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
