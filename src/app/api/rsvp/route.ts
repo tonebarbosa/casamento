@@ -16,9 +16,9 @@ export async function POST(request: Request) {
     const { guestCount, notes, guests } = body;
 
     const count = parseInt(guestCount, 10);
-    if (isNaN(count) || count < 1 || count > 10) {
+    if (isNaN(count) || count < 1 || count > 5) {
       return NextResponse.json(
-        { success: false, error: 'O número de convidados deve ser entre 1 e 10.' },
+        { success: false, error: 'O número de convidados deve ser entre 1 e 5.' },
         { status: 400 }
       );
     }

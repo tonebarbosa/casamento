@@ -130,7 +130,7 @@ export default function RsvpPage() {
             Recebemos a confirmação para <strong>{guestCount} {guestCount === 1 ? 'pessoa' : 'pessoas'}</strong> com sucesso. Mal podemos esperar por partilhar este dia convosco.
           </p>
 
-          <div className="p-5 rounded-lg bg-[#F2EEE7]/70 border border-[#1D211C]/10 text-left mb-8 text-xs text-[#1D211C]">
+          <div className="p-5 rounded-lg bg-[#F2EEE7]/70 border border-[#1D211C]/10 text-left text-xs text-[#1D211C]">
             <p className="text-[11px] uppercase tracking-[0.16em] text-[#5F635B] font-medium mb-3">
               Convidados Registados
             </p>
@@ -148,18 +148,6 @@ export default function RsvpPage() {
               ))}
             </div>
           </div>
-
-          <button
-            onClick={() => {
-              setSubmitted(false);
-              setGuests([{ name: '', isVegan: false, isVegetarian: false }]);
-              setGuestCount(1);
-              setNotes('');
-            }}
-            className="btn-outline-editorial"
-          >
-            Submeter Outra Confirmação
-          </button>
         </motion.div>
       ) : (
         <EditorialReveal>
@@ -183,8 +171,8 @@ export default function RsvpPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => {
+              <div className="grid grid-cols-5 gap-2">
+                {[1, 2, 3, 4, 5].map((num) => {
                   const active = guestCount === num;
                   return (
                     <button
